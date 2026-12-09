@@ -23,10 +23,9 @@ export const ProductCardContainer = styled.div`
 
   ${BaseButton}, ${GoogleSignInButton}, ${InvertedButton} {
     width: 80%;
-    opacity: 0.7;
+    opacity: 0;
     position: absolute;
     top: 255px;
-    display: none;
   }
 
   &:hover,
@@ -37,13 +36,11 @@ export const ProductCardContainer = styled.div`
 
     ${BaseButton}, ${GoogleSignInButton}, ${InvertedButton} {
       opacity: 0.85;
-      display: flex;
     }
   }
 
   @media (hover: none) {
     ${BaseButton}, ${GoogleSignInButton}, ${InvertedButton} {
-      display: flex;
       opacity: 0.9;
       min-width: unset;
       padding: 0 10px;
