@@ -2,7 +2,7 @@
 
 A clothing e-commerce app built with **React 19 + TypeScript**. Users can browse categories, manage a persistent shopping cart, sign in with Google or email/password, and pay with a card through **Stripe** (test mode).
 
-**Live demo:** _coming soon_
+**Live demo:** https://eshop-clothes.vercel.app
 
 ## Features
 
