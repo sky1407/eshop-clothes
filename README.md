@@ -1,70 +1,81 @@
-# Getting Started with Create React App
+# Eshop Clothes
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A clothing e-commerce app built with **React 19 + TypeScript**. Users can browse categories, manage a persistent shopping cart, sign in with Google or email/password, and pay with a card through **Stripe** (test mode).
 
-## Available Scripts
+**Live demo:** _coming soon_
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- Product catalog loaded from **Cloud Firestore**, with category previews and category pages
+- Authentication with **Firebase Auth** (Google popup and email/password) and a user profile document in Firestore
+- Shopping cart with add, remove and quantity controls, persisted to `localStorage` with **redux-persist**
+- Checkout with **Stripe Elements** and a serverless function that creates the PaymentIntent
+- Payment amount is **calculated on the server** from product IDs, so the client cannot change the price
+- Route-based code splitting with `React.lazy` and `Suspense`
+- Installable **PWA** with offline caching of the app shell and product images
+- Responsive layout and accessible, keyboard-friendly controls
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Area | Tools |
+| --- | --- |
+| UI | React 19, TypeScript, styled-components, React Router |
+| State | Redux Toolkit, redux-saga, reselect selectors, redux-persist |
+| Backend | Firebase Auth, Cloud Firestore (Lite SDK), Vercel serverless function |
+| Payments | Stripe (Payment Intents, Card Element) |
+| Tooling | Vite, Vitest, Testing Library, oxlint, vite-plugin-pwa |
 
-### `npm test`
+## Architecture
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```
+api/                  Vercel serverless function (Stripe PaymentIntent)
+shared/               Product catalog and payment validation shared by the API and seed script
+scripts/              Firestore seed script
+src/
+  components/         Reusable UI components (button, cart, product card, forms, ...)
+  routes/             Pages (home, shop, category, auth, checkout, navigation layout)
+  store/              Redux slices, sagas and memoized selectors per feature (user, categories, cart)
+  utils/              Firebase, Stripe and error helpers, test utilities
+```
 
-### `npm run build`
+Async side effects (authentication, loading categories) run in **sagas**. Components read state through memoized **selectors** and dispatch typed actions created by `createSlice`.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Getting started
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Requirements: Node.js 22+
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+npm install
+cp .env.example .env.local   # fill in your Firebase and Stripe keys
+npm run seed                 # load the product catalog into Firestore
+npm run dev
+```
 
-### `npm run eject`
+### Environment variables
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+| Variable | Where it is used |
+| --- | --- |
+| `VITE_FIREBASE_*` | Firebase web app config (Firebase console → Project settings) |
+| `VITE_STRIPE_PUBLISHABLE_KEY` | Stripe publishable key (`pk_test_...`) |
+| `STRIPE_SECRET_KEY` | Stripe secret key (`sk_test_...`), used only by the serverless function |
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+To test payments locally, run the app with `vercel dev` so the `/api` function is available. Use the Stripe test card `4242 4242 4242 4242` with any future date and any CVC.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Firestore security rules
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+`firestore.rules` makes the catalog read-only and lets each user read and write only their own profile document. Publish it in the Firebase console (Firestore → Rules) after seeding.
 
-## Learn More
+## Scripts
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Type-check and build for production |
+| `npm run preview` | Preview the production build |
+| `npm test` | Run the test suite |
+| `npm run lint` | Lint with oxlint |
+| `npm run seed` | Seed Firestore with the product catalog |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Credits
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Built while following the *Complete React Developer* course by Zero To Mastery, then migrated to Vite, Redux Toolkit and the latest library versions. Product images come from the course materials.
