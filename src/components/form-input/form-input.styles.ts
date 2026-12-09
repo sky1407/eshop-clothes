@@ -4,7 +4,7 @@ const subColor = "grey";
 const mainColor = "black";
 
 const shrinkLabelStyles = css`
-  top: -14px;
+  top: -18px;
   font-size: 12px;
   color: ${mainColor};
 `;
@@ -26,6 +26,7 @@ export const Input = styled.input`
   background: none;
   background-color: white;
   color: ${subColor};
+  font-family: inherit;
   font-size: 18px;
   padding: 10px 10px 10px 5px;
   display: block;

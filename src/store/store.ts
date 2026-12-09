@@ -9,17 +9,17 @@ import {
   persistReducer,
   persistStore,
 } from "redux-persist";
-import storage from "redux-persist/lib/storage";
 import createSagaMiddleware from "redux-saga";
 
 import { cartReducer } from "./cart/cart.slice";
 import { categoriesReducer } from "./categories/category.slice";
 import { rootSaga } from "./root-saga";
+import { localStorageAdapter } from "../utils/storage/local-storage";
 import { userReducer } from "./user/user.slice";
 
 const cartPersistConfig = {
   key: "cart",
-  storage,
+  storage: localStorageAdapter,
   whitelist: ["cartItems"],
 };
 

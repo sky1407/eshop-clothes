@@ -11,7 +11,7 @@
     "typecheck": "tsc -b",
     "test": "vitest run",
     "test:watch": "vitest",
-    "seed": "node --env-file=.env.local scripts/seed-firestore.ts"
+    "seed": "vite build --ssr scripts/seed-firestore.ts --outDir node_modules/.seed --emptyOutDir --logLevel warn && node --env-file=.env.local node_modules/.seed/seed-firestore.js"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.16.0",
