@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { ApiRequest, ApiResponse } from "../api/create-payment-intent.js";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const createPaymentIntent = vi.fn();
@@ -34,8 +34,8 @@ const callHandler = async (method: string, body: unknown) => {
   };
 
   await handler(
-    { method, body } as VercelRequest,
-    res as unknown as VercelResponse,
+    { method, body } as ApiRequest,
+    res as unknown as ApiResponse,
   );
   return result;
 };

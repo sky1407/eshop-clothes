@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { IncomingMessage, ServerResponse } from "node:http";
 import Stripe from "stripe";
 
 import {
@@ -7,12 +7,19 @@ import {
   type CreatePaymentIntentResponse,
 } from "../shared/payment.js";
 
+export type ApiRequest = IncomingMessage & { body?: unknown };
+
+export type ApiResponse = ServerResponse & {
+  status: (statusCode: number) => ApiResponse;
+  json: (body: unknown) => ApiResponse;
+};
+
 const secretKey = process.env.STRIPE_SECRET_KEY;
 const stripe = secretKey ? new Stripe(secretKey) : null;
 
 export default async function handler(
-  req: VercelRequest,
-  res: VercelResponse,
+  req: ApiRequest,
+  res: ApiResponse,
 ) {
   const send = (status: number, body: CreatePaymentIntentResponse) =>
     res.status(status).json(body);
