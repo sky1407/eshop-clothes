@@ -31,7 +31,7 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/api\//, /^\/__\//],
         runtimeCaching: [
           {
-            urlPattern: /^https:\/\/i\.ibb\.co\/.*/i,
+            urlPattern: ({ url }) => url.pathname.startsWith("/images/"),
             handler: "CacheFirst",
             options: {
               cacheName: "product-images",
